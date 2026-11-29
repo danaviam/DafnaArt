@@ -399,15 +399,32 @@
             pointer-events: none;
         }
 
-        /* Badges (stickers) */
+        /* Badges - hand-drawn stamps, like the "נמכר" stamp but colorful */
         .badge {
-            position: absolute; z-index: 2; top: 22px; inset-inline-start: 22px;
-            font-weight: 700; font-size: .82rem; padding: .35rem .8rem; border-radius: 999px;
-            box-shadow: var(--shadow); transform: rotate(4deg);
+            position: absolute; z-index: 2; top: 28px; inset-inline-start: 22px;
+            display: inline-flex; align-items: center; gap: .3rem;
+            font-family: var(--font-hand); font-size: 1.9rem; font-weight: 700; line-height: 1; letter-spacing: 1px;
+            color: var(--stamp); border: 3px solid var(--stamp); border-radius: 12px 8px 14px 9px;
+            padding: .15rem .7rem .05rem; background: rgba(255,255,255,.9);
+            box-shadow: 3px 3px 0 var(--stamp-shadow);
+            transform: rotate(8deg);
+            pointer-events: none;
         }
-        .badge-new { background: var(--mint); color: #fff; }
-        .badge-popular { background: var(--sun); color: var(--ink); }
-        .badge-sale { background: var(--grape); color: #fff; }
+        .badge::before { font-size: 1.1rem; line-height: 1; }
+        .badge-new     { --stamp: #1E8F63; --stamp-shadow: rgba(30, 143, 99, .25); }
+        .badge-new::before { content: "✨"; }
+        .badge-popular { --stamp: #D66A00; --stamp-shadow: rgba(214, 106, 0, .25); transform: rotate(-6deg); }
+        .badge-popular::before { content: "⭐"; }
+        .badge-sale    { --stamp: #7A4FD8; --stamp-shadow: rgba(122, 79, 216, .25); }
+        .badge-sale::before { content: "🎁"; }
+        .sold-out .badge { display: none; } /* a sold painting shows only the "נמכר" stamp */
+        .artwork:hover .badge { animation: stamp-wiggle .6s ease-in-out; }
+        @keyframes stamp-wiggle {
+            0%, 100% { rotate: 0deg; }
+            25% { rotate: -6deg; }
+            50% { rotate: 5deg; }
+            75% { rotate: -3deg; }
+        }
 
         .gallery-empty {
             text-align: center; padding: 56px 20px; color: var(--muted);
@@ -573,7 +590,8 @@
             .artwork-price { font-size: 1.1rem; }
             .order-btn { justify-content: center; margin-top: 6px; font-size: .85rem; padding: .55rem .6rem; }
             .sold-out::after { font-size: 1.4rem; top: 18px; inset-inline-end: 14px; }
-            .badge { top: 14px; inset-inline-start: 14px; font-size: .72rem; }
+            .badge { top: 18px; inset-inline-start: 14px; font-size: 1.4rem; padding: .1rem .5rem 0; }
+            .badge::before { font-size: .85rem; }
             .hero-art { height: 300px; }
             .frame-1 { width: 150px; height: 195px; inset-inline-end: 10px; }
             .frame-2 { width: 140px; height: 180px; top: 80px; }
