@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head>
+<html lang="he" dir="rtl">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>גלריית האמנות של דפנה</title>
@@ -9,934 +10,609 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://danaviam.github.io/DafnaArt/">
     <meta property="og:image" content="https://danaviam.github.io/DafnaArt/paints/moana.jpeg">
-    <meta name="theme-color" content="#764ba2">
+    <meta name="theme-color" content="#FFF8EE">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
+        /* ===================== Design tokens ===================== */
+        :root {
+            --paper: #FFF8EE;
+            --paper-deep: #FCEFDD;
+            --surface: #FFFFFF;
+            --ink: #2B2440;
+            --ink-soft: #4A425E;
+            --muted: #756D86;
+            --line: #EFE3D2;
+
+            --accent: #D63F2A;        /* כפתורים ראשיים */
+            --accent-hover: #B9321F;
+            --coral: #FF7A5C;
+            --sun: #FFC23C;
+            --sky: #59A9E0;
+            --mint: #3DBE9C;
+            --grape: #8E6CF0;
+            --pink: #FF8FB8;
+
+            --radius-lg: 24px;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow-sm: 0 1px 2px rgba(43, 36, 64, .06), 0 2px 6px rgba(43, 36, 64, .05);
+            --shadow: 0 2px 4px rgba(43, 36, 64, .05), 0 10px 24px rgba(43, 36, 64, .08);
+            --shadow-lg: 0 6px 12px rgba(43, 36, 64, .08), 0 24px 48px rgba(43, 36, 64, .14);
+
+            --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+            --font-hand: 'Amatic SC', 'Rubik', cursive;
+            --header-h: 68px;
         }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
         body {
-            font-family: 'Heebo', 'Arial', sans-serif;
+            font-family: var(--font);
+            background: var(--paper);
+            color: var(--ink);
             line-height: 1.6;
-            color: #2c3e50;
-            background: 
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250' viewBox='0 0 300 250'%3E%3C!-- Heart doodle --%3E%3Cpath d='M50 80 C40 70, 25 70, 25 85 C25 100, 50 120, 50 120 C50 120, 75 100, 75 85 C75 70, 60 70, 50 80 Z' fill='none' stroke='%23ff69b4' stroke-width='2' opacity='0.10'/%3E%3C!-- Star doodle --%3E%3Cpath d='M200 50 L205 65 L220 65 L208 75 L213 90 L200 80 L187 90 L192 75 L180 65 L195 65 Z' fill='none' stroke='%23da70d6' stroke-width='2' opacity='0.15'/%3E%3C!-- Flower doodle --%3E%3Ccircle cx='100' cy='180' r='8' fill='none' stroke='%23ffb6c1' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='90' cy='170' r='6' fill='none' stroke='%23ffb6c1' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='110' cy='170' r='6' fill='none' stroke='%23ffb6c1' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='90' cy='190' r='6' fill='none' stroke='%23ffb6c1' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='110' cy='190' r='6' fill='none' stroke='%23ffb6c1' stroke-width='2' opacity='0.15'/%3E%3Cline x1='100' y1='188' x2='100' y2='210' stroke='%2390EE90' stroke-width='2' opacity='0.15'/%3E%3C!-- Cloud doodle --%3E%3Cpath d='M250 150 C240 150, 235 140, 245 140 C240 130, 255 130, 260 140 C270 135, 275 145, 265 150 Z' fill='none' stroke='%23dda0dd' stroke-width='2' opacity='0.15'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='300' viewBox='0 0 280 300'%3E%3C!-- Sun doodle --%3E%3Ccircle cx='60' cy='60' r='15' fill='none' stroke='%23ff1493' stroke-width='2' opacity='0.15'/%3E%3Cline x1='60' y1='35' x2='60' y2='25' stroke='%23ff1493' stroke-width='2' opacity='0.15'/%3E%3Cline x1='60' y1='85' x2='60' y2='95' stroke='%23ff1493' stroke-width='2' opacity='0.15'/%3E%3Cline x1='35' y1='60' x2='25' y2='60' stroke='%23ff1493' stroke-width='2' opacity='0.15'/%3E%3Cline x1='85' y1='60' x2='95' y2='60' stroke='%23ff1493' stroke-width='2' opacity='0.15'/%3E%3C!-- Butterfly doodle --%3E%3Cpath d='M180 120 C175 115, 175 125, 180 120 C185 115, 185 125, 180 120' fill='none' stroke='%23c71585' stroke-width='2' opacity='0.15'/%3E%3Cpath d='M170 115 C165 110, 165 120, 170 115 C175 110, 175 120, 170 115' fill='none' stroke='%23c71585' stroke-width='2' opacity='0.15'/%3E%3Cline x1='180' y1='110' x2='180' y2='130' stroke='%23c71585' stroke-width='2' opacity='0.15'/%3E%3C!-- House doodle --%3E%3Crect x='25' y='200' width='25' height='30' fill='none' stroke='%23ba55d3' stroke-width='2' opacity='0.15'/%3E%3Cpath d='M35 200 L60 180 L85 200' fill='none' stroke='%23ba55d3' stroke-width='2' opacity='0.15'/%3E%3Crect x='50' y='210' width='8' height='15' fill='none' stroke='%23ba55d3' stroke-width='2' opacity='0.15'/%3E%3C!-- Rainbow doodle --%3E%3Cpath d='M200 250 C210 225, 230 225, 225 250' fill='none' stroke='%23ff69b4' stroke-width='2' opacity='0.15'/%3E%3Cpath d='M205 255 C215 245, 225 245, 235 255' fill='none' stroke='%23da70d6' stroke-width='2' opacity='0.15'/%3E%3C/svg%3E"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='350' height='280' viewBox='0 0 350 280'%3E%3C!-- Balloon doodle --%3E%3Cellipse cx='80' cy='80' rx='12' ry='18' fill='none' stroke='%23ff69b4' stroke-width='2' opacity='0.10'/%3E%3Cline x1='80' y1='98' x2='80' y2='120' stroke='%23ff69b4' stroke-width='1' opacity='0.15'/%3E%3C!-- Cat doodle --%3E%3Ccircle cx='200' cy='150' r='20' fill='none' stroke='%23dda0dd' stroke-width='2' opacity='0.15'/%3E%3Cpath d='M185 135 L190 125 L195 135' fill='none' stroke='%23dda0dd' stroke-width='2' opacity='0.15'/%3E%3Cpath d='M205 135 L210 125 L215 135' fill='none' stroke='%23dda0dd' stroke-width='2' opacity='0.15'/%3E%3Ccircle cx='195' cy='145' r='1' fill='%23dda0dd' opacity='0.15'/%3E%3Ccircle cx='205' cy='145' r='1' fill='%23dda0dd' opacity='0.15'/%3E%3Cpath d='M200 150 L195 155 M200 150 L205 155' stroke='%23dda0dd' stroke-width='1' opacity='0.15'/%3E%3C!-- Tree doodle --%3E%3Cline x1='300' y1='180' x2='300' y2='220' stroke='%238B4513' stroke-width='3' opacity='0.15'/%3E%3Ccircle cx='300' cy='170' r='15' fill='none' stroke='%2390EE90' stroke-width='2' opacity='0.15'/%3E%3C!-- Music note --%3E%3Cellipse cx='50' cy='200' rx='4' ry='3' fill='%23ff1493' opacity='0.15'/%3E%3Cline x1='54' y1='200' x2='54' y2='175' stroke='%23ff1493' stroke-width='2' opacity='0.15'/%3E%3C/svg%3E"),
-                linear-gradient(to bottom, #ffeef0 0%, #fff0f5 50%, #f8f0ff 100%);
-            background-size: 300px 250px, 280px 300px, 350px 280px, 100% 100%;
-            background-attachment: fixed;
-            min-height: 100vh;
-            direction: rtl;
+            font-size: 16px;
+            overflow-x: hidden;
         }
+        [hidden] { display: none !important; }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+        section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-        /* Header */
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        .kicker {
+            font-family: var(--font-hand);
+            font-size: 1.9rem;
+            line-height: 1;
+            color: var(--accent);
+            letter-spacing: .5px;
+            display: inline-block;
+            margin-bottom: .35rem;
         }
+        .section-title {
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -.5px;
+        }
+        .section-lead { color: var(--muted); font-size: 1.05rem; margin-top: .5rem; max-width: 52ch; }
+        .section { padding: 88px 0; }
+        .section-head { margin-bottom: 36px; }
+        .section-head.center { text-align: center; }
+        .section-head.center .section-lead { margin-inline: auto; }
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #667eea;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .logo i {
-            font-size: 2rem;
-            color: #f093fb;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-links li {
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #2c3e50;
-            font-weight: 500;
-            transition: all 0.3s ease;
+        /* Hand-drawn underline */
+        .scribble {
             position: relative;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            white-space: nowrap;
+            z-index: 0;
         }
-        
-        .nav-links a i {
-            font-size: 1.1rem;
-        }
-
-        .nav-links a:hover {
-            color: #667eea;
-            transform: translateY(-2px);
-        }
-
-        .nav-links a::after {
-            content: '';
+        .scribble::after {
+            content: "";
             position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            right: 0;
-            background: #667eea;
-            transition: width 0.3s ease;
+            inset-inline: -4px;
+            bottom: .02em;
+            height: .38em;
+            background: var(--sun);
+            border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%;
+            z-index: -1;
+            transform: rotate(-1.5deg);
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Main Content */
-        main {
-            margin-top: 80px;
-            padding: 2rem 0;
-        }
-
-        section {
-            margin: 4rem 0;
-            padding: 3rem;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        h1, h2 {
-            text-align: center;
-            margin-bottom: 2rem;
-            color: #333;
-        }
-
-        h1 {
-            font-size: 3rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: none;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-
-        /* Gallery */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .artwork {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .artwork:hover {
-            transform: translateY(-10px) rotate(-1deg);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .artwork img {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #a8edea);
-            display: flex;
+        /* ===================== Buttons ===================== */
+        .btn {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #666;
-            font-size: 1.2rem;
-            border-radius: 15px 15px 0 0;
-        }
-
-        .artwork-info {
-            padding: 1.5rem;
-            text-align: right;
-        }
-
-        .artwork-title {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 0.5rem;
-        }
-
-        .artwork-artist {
-            color: #667eea;
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
-        .artwork-price {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #764ba2;
-            margin-bottom: 1rem;
-        }
-
-        .order-btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            width: 100%;
-        }
-
-        .order-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        /* About Section */
-        .about-content {
-            text-align: center;
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: #555;
-        }
-
-        /* Contact Form */
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-            color: #333;
-            text-align: right;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            text-align: right;
-            direction: rtl;
-            display: block;
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #667eea;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
-        }
-
-        .submit-btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            font-size: 1.1rem;
-            width: 100%;
-            margin-top: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: 4rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-links {
-                gap: 0.5rem;
-                font-size: 0.9rem;
-            }
-            
-            .nav-links li {
-                margin: 0;
-                padding: 0;
-            }
-            
-            .nav-links a {
-                padding: 0.5rem 0.8rem;
-                white-space: nowrap;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .artwork img {
-                height: 280px;
-                font-size: 1rem;
-            }
-
-            section {
-                margin: 2rem 0;
-                padding: 2rem;
-            }
-
-            .logo {
-                font-size: 1.5rem;
-            }
-
-            .container {
-                padding: 0 15px;
-            }
-
-            /* Mobile form improvements */
-            .form-group input,
-            .form-group textarea,
-            .form-group select {
-                -webkit-appearance: none;
-                -moz-appearance: none;
-                appearance: none;
-                width: 100%;
-            }
-
-            .form-group {
-                margin-bottom: 1.5rem;
-                clear: both;
-                position: relative;
-            }
-
-            .submit-btn {
-                margin-top: 1.5rem;
-                clear: both;
-                position: relative;
-                z-index: 1;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            nav {
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                flex-wrap: nowrap;
-            }
-            
-            .logo {
-                font-size: 1.2rem;
-                flex-shrink: 0;
-            }
-            
-            .nav-links {
-                gap: 0.3rem;
-                font-size: 0.8rem;
-                flex-shrink: 1;
-            }
-            
-            .nav-links a {
-                padding: 0.4rem 0.5rem;
-                font-size: 0.8rem;
-            }
-            
-            .artwork img {
-                height: 250px;
-            }
-            
-            .artwork-info {
-                padding: 1rem;
-            }
-            
-            .artwork-title {
-                font-size: 1.1rem;
-            }
-            
-            .artwork-price {
-                font-size: 1.3rem;
-            }
-            
-            section {
-                padding: 1.5rem;
-            }
-            
-            /* Fix form elements on mobile */
-            .form-group input,
-            .form-group textarea,
-            .form-group select {
-                font-size: 16px; /* Prevents zoom on iOS */
-                padding: 0.8rem;
-                min-height: 44px; /* Touch target size */
-                width: 100%;
-            }
-
-            .form-group textarea {
-                min-height: 120px;
-                resize: vertical;
-            }
-
-            .form-group {
-                margin-bottom: 1.5rem;
-                clear: both;
-                position: relative;
-            }
-
-            .submit-btn {
-                margin-top: 2rem;
-                margin-bottom: 1rem;
-                position: relative;
-                z-index: 1;
-                clear: both;
-            }
-
-            .contact-form {
-                max-width: 100%;
-                padding: 0;
-                overflow: visible;
-            }
-        }
-
-
-        /* Hebrew-specific adjustments */
-        .price-symbol {
-            margin-left: 5px;
-        }
-
-        /* Badge Styles */
-        .badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.85rem;
-            z-index: 3;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-            animation: pulse 2s infinite;
-        }
-
-        .badge-new {
-            background: linear-gradient(135deg, #ff6b6b, #ff8787);
-            color: white;
-        }
-
-        .badge-popular {
-            background: linear-gradient(135deg, #ffd93d, #ffed4e);
-            color: #333;
-        }
-
-        .badge-sale {
-            background: linear-gradient(135deg, #6bcf7f, #51cf66);
-            color: white;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        /* Filter Controls */
-        .filter-controls {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 0.6rem 1.2rem;
-            border: 2px solid #667eea;
-            background: white;
-            color: #667eea;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            gap: .55rem;
+            border: 0;
+            border-radius: 999px;
+            padding: .85rem 1.5rem;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .2s, transform .2s, box-shadow .2s, color .2s;
+            white-space: nowrap;
         }
+        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(214, 63, 42, .28); }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .btn-ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+        .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 
-        .filter-btn:hover {
-            background: #667eea;
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-        }
-
-        .filter-btn.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border-color: #764ba2;
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
+        /* ===================== Header ===================== */
+        header {
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-            animation: fadeIn 0.3s ease;
+            z-index: 100;
+            background: rgba(255, 248, 238, .88);
+            backdrop-filter: saturate(1.4) blur(12px);
+            -webkit-backdrop-filter: saturate(1.4) blur(12px);
+            border-bottom: 1px solid var(--line);
         }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox-content {
-            position: relative;
-            max-width: 90%;
-            max-height: 90%;
-            animation: zoomIn 0.3s ease;
-        }
-
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 10px;
-            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 3rem;
-            color: white;
-            cursor: pointer;
-            background: rgba(0, 0, 0, 0.5);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
+        header nav {
+            height: var(--header-h);
             display: flex;
             align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .lightbox-close:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(90deg);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes zoomIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        /* Click to enlarge hint */
-        .artwork img {
-            cursor: pointer;
+            justify-content: space-between;
+            gap: 1rem;
             position: relative;
         }
-
-        .artwork:hover img::after {
-            content: '🔍 לחץ להגדלה';
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 10px;
-            font-size: 0.9rem;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            text-decoration: none;
+            font-family: var(--font-hand);
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--ink);
         }
-
-        /* Testimonials Section */
-        .testimonials {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+        .logo-mark {
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            display: grid; place-items: center;
+            background: conic-gradient(from 200deg, var(--coral), var(--sun), var(--mint), var(--sky), var(--grape), var(--coral));
+            color: #fff;
+            font-size: 1.05rem;
+            box-shadow: var(--shadow-sm);
         }
-
-        .testimonial {
-            background: linear-gradient(135deg, #f8f9ff, #fff5f7);
-            padding: 1.5rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            border: 2px solid rgba(102, 126, 234, 0.1);
-            transition: all 0.3s ease;
+        .nav-links { list-style: none; display: flex; align-items: center; gap: .25rem; }
+        .nav-links a {
+            display: inline-flex; align-items: center; gap: .45rem;
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--ink-soft);
+            padding: .5rem .9rem;
+            border-radius: 999px;
+            transition: background-color .2s, color .2s;
         }
-
-        .testimonial:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            color: #555;
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .testimonial-author {
-            font-weight: bold;
-            color: #667eea;
-            text-align: right;
-        }
-
-        /* Mobile Menu Toggle */
+        .nav-links a i { font-size: .85rem; opacity: .7; }
+        .nav-links a:hover { background: var(--paper-deep); color: var(--ink); }
+        .nav-links .nav-cta a { background: var(--ink); color: #fff; margin-inline-start: .4rem; }
+        .nav-links .nav-cta a i { opacity: 1; }
+        .nav-links .nav-cta a:hover { background: var(--accent); color: #fff; }
         .mobile-menu-toggle {
             display: none;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border: none;
-            font-size: 1.5rem;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            font-size: 1.15rem;
             cursor: pointer;
-            color: white;
-            padding: 0.5rem 0.8rem;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-        
-        .mobile-menu-toggle:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-        }
-
-        @media (max-width: 768px) {
-            .mobile-menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                right: -100%;
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                padding: 2rem;
-                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-                transition: right 0.3s ease;
-                border-radius: 0 0 0 20px;
-                z-index: 999;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .filter-controls {
-                gap: 0.5rem;
-            }
-
-            .filter-btn {
-                font-size: 0.85rem;
-                padding: 0.5rem 1rem;
-            }
-
-            .testimonials {
-                grid-template-columns: 1fr;
-            }
         }
 
         /* ===================== Admin Panel ===================== */
-        .admin-panel {
-            background: linear-gradient(135deg, #fff9e6, #fdf2ff);
-            border-bottom: 4px dashed #764ba2;
-            padding: 2rem 1rem;
-        }
-
-        .admin-panel-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
+        .admin-panel { background: var(--ink); color: #fff; padding: 28px 0; }
+        .admin-panel-inner { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
         .admin-lock {
-            max-width: 360px;
-            margin: 0 auto;
-            text-align: center;
+            max-width: 360px; margin: 0 auto; text-align: center;
+            display: flex; flex-direction: column; gap: .8rem;
         }
-
-        .admin-lock p {
-            font-weight: bold;
-            margin-bottom: 1rem;
-            color: #2c3e50;
-        }
-
+        .admin-lock p { font-weight: 600; }
         .admin-lock input {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border: 2px solid #e0d4f0;
-            border-radius: 15px;
-            font-family: inherit;
-            font-size: 16px;
+            width: 100%; padding: .8rem 1rem; border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff;
             text-align: center;
-            margin-bottom: 1rem;
         }
-
         .admin-btn {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.8rem;
-            border-radius: 25px;
-            cursor: pointer;
-            font-family: inherit;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: var(--sun); color: var(--ink); border: 0; border-radius: 999px;
+            padding: .7rem 1.3rem; font-weight: 700; cursor: pointer; transition: transform .2s, background-color .2s;
         }
-
-        .admin-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .admin-btn.secondary {
-            background: linear-gradient(135deg, #b0a8c0, #8e8899);
-        }
-
-        .admin-error {
-            color: #e74c3c;
-            font-weight: bold;
-            margin-top: 0.8rem;
-        }
-
-        .admin-header h2 {
-            text-align: center;
-            color: #764ba2;
-            margin-bottom: 1rem;
-        }
-
+        .admin-btn:hover { transform: translateY(-1px); background: #FFD36E; }
+        .admin-btn.secondary { background: rgba(255,255,255,.12); color: #fff; }
+        .admin-btn.secondary:hover { background: rgba(255,255,255,.2); }
+        .admin-error { color: #FFB4A6; font-weight: 600; }
+        .admin-header h2 { font-size: 1.5rem; display: flex; gap: .6rem; align-items: center; margin-bottom: .5rem; }
         .admin-note {
-            background: white;
-            border-right: 5px solid #ff69b4;
-            border-radius: 12px;
-            padding: 1rem 1.2rem;
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+            border-radius: var(--radius-sm); padding: .9rem 1.1rem; font-size: .92rem; line-height: 1.7; color: #E9E5F2;
         }
-
-        .admin-list {
-            display: grid;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
+        .admin-list { display: grid; gap: .6rem; margin: 1.2rem 0; max-height: 60vh; overflow-y: auto; padding-inline-end: 4px; }
         .admin-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 1rem;
-            background: white;
-            border-radius: 15px;
-            padding: 0.9rem 1rem;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: grid; grid-template-columns: 56px 1fr 110px 120px 120px; align-items: center; gap: .9rem;
+            background: rgba(255,255,255,.06); border-radius: var(--radius-sm); padding: .55rem .8rem;
+        }
+        .admin-row.is-sold { opacity: .6; }
+        .admin-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+        .admin-row-title { font-weight: 600; }
+        .admin-field { display: flex; flex-direction: column; gap: .2rem; font-size: .78rem; color: #C9C2DA; }
+        .admin-field input, .admin-field select {
+            padding: .45rem .55rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.2);
+            background: #fff; color: var(--ink); font-size: .95rem;
+        }
+        .admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+        .admin-exit { color: #C9C2DA; margin-inline-start: auto; }
+        @media (max-width: 720px) {
+            .admin-row { grid-template-columns: 48px 1fr; }
+            .admin-thumb { width: 48px; height: 48px; }
+            .admin-field { grid-column: span 2; flex-direction: row; justify-content: space-between; align-items: center; }
+            .admin-field input, .admin-field select { width: 55%; }
         }
 
-        .admin-row.is-sold {
-            opacity: 0.75;
+        /* ===================== Hero ===================== */
+        #hero { position: relative; padding: 64px 0 80px; overflow: hidden; }
+        .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+        .hero-text h1 {
+            font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.2rem;
+        }
+        .hero-text p { font-size: 1.15rem; color: var(--ink-soft); max-width: 46ch; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+        .hero-stats { display: flex; flex-wrap: wrap; gap: 2.2rem; margin-top: 2.4rem; padding-top: 1.6rem; border-top: 2px dashed var(--line); }
+        .hero-stat strong { display: block; font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+        .hero-stat span { color: var(--muted); font-size: .92rem; }
+
+        .hero-art { position: relative; height: 460px; }
+        .hero-art .blob {
+            position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55; z-index: 0;
+        }
+        .blob-1 { width: 260px; height: 260px; background: var(--sun); top: 10px; inset-inline-end: 20px; }
+        .blob-2 { width: 200px; height: 200px; background: var(--pink); bottom: 10px; inset-inline-start: 10px; }
+        .blob-3 { width: 120px; height: 120px; background: var(--sky); top: 46%; inset-inline-start: 46%; opacity: .4; }
+        .frame {
+            position: absolute; z-index: 1;
+            background: #fff; padding: 10px 10px 34px; border-radius: 6px;
+            box-shadow: var(--shadow-lg);
+            transition: transform .35s cubic-bezier(.2,.8,.2,1);
+            text-decoration: none;
+        }
+        .frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; background: var(--paper-deep); }
+        .frame figcaption {
+            position: absolute; bottom: 6px; inset-inline: 0; text-align: center;
+            font-family: var(--font-hand); font-size: 1.35rem; line-height: 1; color: var(--ink-soft);
+        }
+        .frame::before {
+            content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px;
+            transform: translateX(-50%) rotate(-3deg);
+            background: rgba(255, 194, 60, .55); border-radius: 2px;
+        }
+        .frame-1 { width: 230px; height: 300px; top: 20px; inset-inline-end: 30px; transform: rotate(5deg); }
+        .frame-2 { width: 210px; height: 270px; top: 120px; inset-inline-start: 10px; transform: rotate(-7deg); z-index: 2; }
+        .frame-3 { width: 190px; height: 230px; bottom: 0; inset-inline-end: 120px; transform: rotate(-2deg); z-index: 3; }
+        .frame:hover { transform: rotate(0) scale(1.04); z-index: 5; }
+
+        /* ===================== About ===================== */
+        .about-card {
+            position: relative;
+            display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center;
+            background: var(--surface); border-radius: var(--radius-lg); padding: 48px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .about-card::after {
+            content: ""; position: absolute; inset-inline-start: -60px; bottom: -60px; width: 200px; height: 200px;
+            border-radius: 50%; background: var(--paper-deep); z-index: 0;
+        }
+        .about-avatar {
+            position: relative; z-index: 1;
+            width: 150px; height: 150px; border-radius: 38% 62% 55% 45% / 45% 40% 60% 55%;
+            background: conic-gradient(from 120deg, var(--coral), var(--sun), var(--mint), var(--sky), var(--grape), var(--pink), var(--coral));
+            display: grid; place-items: center; font-size: 4rem;
+            box-shadow: var(--shadow);
+        }
+        .about-avatar span { background: var(--surface); width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; }
+        .about-content { position: relative; z-index: 1; }
+        .about-content p { font-size: 1.15rem; color: var(--ink-soft); margin-top: .7rem; }
+        .about-content p:first-of-type { font-size: 1.35rem; color: var(--ink); font-weight: 500; }
+
+        /* ===================== Gallery ===================== */
+        #gallery { background: var(--paper-deep); border-radius: 40px 40px 0 0; }
+        .gallery-head {
+            display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;
+            margin-bottom: 32px;
+        }
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        .filter-controls {
+            display: inline-flex; gap: 4px; padding: 5px;
+            background: var(--surface); border-radius: 999px; box-shadow: var(--shadow-sm);
+        }
+        .filter-btn {
+            display: inline-flex; align-items: center; gap: .45rem;
+            border: 0; background: transparent; cursor: pointer;
+            padding: .55rem 1.05rem; border-radius: 999px; font-weight: 500; color: var(--ink-soft);
+            transition: background-color .2s, color .2s;
+        }
+        .filter-btn:hover { color: var(--ink); background: var(--paper); }
+        .filter-btn.active { background: var(--ink); color: #fff; }
+        .filter-count {
+            font-size: .78rem; font-weight: 600; min-width: 1.6em; padding: 0 .4em; line-height: 1.6em;
+            border-radius: 999px; background: var(--paper-deep); color: var(--ink-soft); text-align: center;
+        }
+        .filter-btn.active .filter-count { background: rgba(255,255,255,.18); color: #fff; }
+        .filter-count:empty { display: none; }
+        .sort-wrap { position: relative; }
+        .sort-wrap i { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: .85rem; }
+        .sort-select {
+            appearance: none; -webkit-appearance: none;
+            border: 0; background: var(--surface); box-shadow: var(--shadow-sm);
+            border-radius: 999px; padding: .75rem 2.4rem .75rem 1.2rem; padding-inline-start: 2.4rem; padding-inline-end: 1.2rem;
+            font-weight: 500; color: var(--ink-soft); cursor: pointer;
         }
 
-        .admin-thumb {
-            width: 64px;
-            height: 64px;
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 28px;
+        }
+        .artwork {
+            position: relative;
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+            animation: card-in .5s both;
+        }
+        .artwork:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: var(--shadow-lg); }
+        .artwork:nth-child(even):hover { transform: translateY(-6px) rotate(.6deg); }
+        @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+        .artwork img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
             object-fit: cover;
-            border-radius: 12px;
-            flex-shrink: 0;
-            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, #FFE1D6, #FFF1C9 50%, #D9F2EA);
+            cursor: zoom-in;
+            transition: filter .3s;
+        }
+        .artwork img.img-missing { object-fit: contain; color: var(--muted); font-weight: 600; }
+        .artwork-info { padding: 14px 6px 4px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; }
+        .artwork-title { grid-column: 1 / -1; font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+        .artwork-artist { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+        .artwork-price { font-size: 1.35rem; font-weight: 800; color: var(--ink); }
+        .order-btn {
+            display: inline-flex; align-items: center; gap: .45rem;
+            border: 0; border-radius: 999px; cursor: pointer;
+            background: var(--accent); color: #fff; font-weight: 600; font-size: .92rem;
+            padding: .6rem 1.05rem;
+            transition: background-color .2s, transform .2s;
+        }
+        .order-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+        .order-btn i { font-size: .85rem; }
+        .order-btn:disabled,
+        .sold-out .order-btn { background: var(--paper-deep) !important; color: var(--muted) !important; cursor: not-allowed !important; transform: none; }
+
+        /* Sold */
+        .sold-out img { filter: grayscale(.55) brightness(.97); opacity: .85; }
+        .sold-out:hover img { filter: none; opacity: 1; }
+        .sold-out .artwork-price { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 2px; font-weight: 600; }
+        .sold-out::after {
+            content: "נמכר";
+            position: absolute; top: 28px; inset-inline-end: 22px;
+            font-family: var(--font-hand); font-size: 1.9rem; line-height: 1; letter-spacing: 1px;
+            color: var(--accent); border: 3px solid var(--accent); border-radius: 10px;
+            padding: .15rem .7rem .05rem; background: rgba(255,255,255,.88);
+            transform: rotate(-10deg);
+            pointer-events: none;
         }
 
-        .admin-row-title {
-            font-weight: bold;
-            color: #333;
-            flex: 1 1 150px;
-            min-width: 150px;
+        /* Badges (stickers) */
+        .badge {
+            position: absolute; z-index: 2; top: 22px; inset-inline-start: 22px;
+            font-weight: 700; font-size: .82rem; padding: .35rem .8rem; border-radius: 999px;
+            box-shadow: var(--shadow); transform: rotate(4deg);
+        }
+        .badge-new { background: var(--mint); color: #fff; }
+        .badge-popular { background: var(--sun); color: var(--ink); }
+        .badge-sale { background: var(--grape); color: #fff; }
+
+        .gallery-empty {
+            text-align: center; padding: 56px 20px; color: var(--muted);
+            background: var(--surface); border-radius: var(--radius); border: 2px dashed var(--line);
+        }
+        .gallery-empty i { font-size: 2rem; display: block; margin-bottom: .6rem; color: var(--coral); }
+
+        /* ===================== Testimonials ===================== */
+        .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .testimonial {
+            position: relative; background: var(--surface); border-radius: var(--radius-lg); padding: 30px 28px 26px;
+            box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 1rem;
+        }
+        .testimonial:nth-child(1) { border-top: 6px solid var(--coral); }
+        .testimonial:nth-child(2) { border-top: 6px solid var(--sky); }
+        .testimonial:nth-child(3) { border-top: 6px solid var(--mint); }
+        .testimonial-stars { color: var(--sun); letter-spacing: 2px; font-size: .95rem; }
+        .testimonial-text { font-size: 1.08rem; color: var(--ink-soft); flex: 1; }
+        .testimonial-author { display: flex; align-items: center; gap: .7rem; font-weight: 600; }
+        .testimonial-author .avatar {
+            width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+            background: var(--paper-deep); color: var(--ink-soft); font-weight: 700;
         }
 
-        .admin-field {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            font-size: 0.85rem;
-            font-weight: bold;
-            color: #667eea;
+        /* ===================== Contact ===================== */
+        #contact { padding-bottom: 104px; }
+        .contact-grid {
+            display: grid; grid-template-columns: .85fr 1.15fr; gap: 0;
+            background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); overflow: hidden;
+        }
+        .contact-side {
+            background: var(--ink); color: #fff; padding: 44px 40px; position: relative; overflow: hidden;
+        }
+        .contact-side::after {
+            content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+            background: var(--accent); opacity: .35; bottom: -90px; inset-inline-start: -70px;
+        }
+        .contact-side .kicker { color: var(--sun); }
+        .contact-side h2 { font-size: 2rem; font-weight: 800; line-height: 1.15; }
+        .steps { list-style: none; margin-top: 2rem; display: grid; gap: 1.3rem; position: relative; z-index: 1; }
+        .steps li { display: grid; grid-template-columns: 40px 1fr; gap: .9rem; align-items: start; }
+        .steps .num {
+            width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+            background: rgba(255,255,255,.1); font-weight: 700; color: var(--sun);
+        }
+        .steps strong { display: block; }
+        .steps span { color: #CFC8E0; font-size: .93rem; }
+        .contact-form { padding: 44px 40px; scroll-margin-top: calc(var(--header-h) + 12px); }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: .45rem; font-size: .95rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: .85rem 1rem; border-radius: var(--radius-sm);
+            border: 2px solid var(--line); background: var(--paper);
+            transition: border-color .2s, background-color .2s, box-shadow .2s;
+        }
+        .form-group textarea { resize: vertical; min-height: 110px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--sky); background: #fff; box-shadow: 0 0 0 4px rgba(89,169,224,.18);
+        }
+        .form-group select.flash { animation: flash 1.4s ease-out; }
+        @keyframes flash {
+            0%, 40% { border-color: var(--sun); box-shadow: 0 0 0 6px rgba(255,194,60,.35); }
+            100% { border-color: var(--line); box-shadow: none; }
+        }
+        .order-preview {
+            display: flex; align-items: center; gap: .9rem;
+            margin-top: .7rem; padding: .6rem; border-radius: var(--radius-sm); background: var(--paper);
+        }
+        .order-preview[hidden] { display: none; }
+        .order-preview img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+        .order-preview strong { display: block; }
+        .order-preview span { color: var(--muted); font-size: .9rem; }
+        .submit-btn { width: 100%; padding: 1rem 1.5rem; font-size: 1.05rem; margin-top: .4rem; }
+        .submit-btn:disabled { opacity: .7; cursor: progress; transform: none; }
+
+        /* ===================== Lightbox ===================== */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 1000;
+            background: rgba(28, 23, 42, .9);
+            display: flex; align-items: center; justify-content: center; padding: 24px;
+            opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox-content {
+            position: relative; max-width: min(92vw, 900px); background: #fff; padding: 12px 12px 0;
+            border-radius: var(--radius); box-shadow: var(--shadow-lg);
+            transform: scale(.96); transition: transform .25s;
+        }
+        .lightbox.active .lightbox-content { transform: none; }
+        .lightbox-content img { max-height: 76vh; width: auto; margin: 0 auto; border-radius: var(--radius-sm); }
+        .lightbox-caption {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 12px 6px 14px;
+        }
+        .lightbox-caption:empty { display: none; }
+        .lightbox-caption strong { font-size: 1.15rem; }
+        .lightbox-caption .lb-price { color: var(--muted); font-weight: 600; margin-inline-start: .6rem; }
+        .lightbox-close, .lightbox-nav {
+            position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 0;
+            background: #fff; color: var(--ink); display: grid; place-items: center;
+            font-size: 1.5rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow);
+            transition: transform .2s;
+        }
+        .lightbox-close { top: -16px; inset-inline-start: -16px; }
+        .lightbox-nav { top: 50%; margin-top: -22px; font-size: 1rem; }
+        .lightbox-nav:hover, .lightbox-close:hover { transform: scale(1.08); }
+        .lightbox-prev { inset-inline-start: -60px; }
+        .lightbox-next { inset-inline-end: -60px; }
+        @media (max-width: 1040px) {
+            .lightbox-prev { inset-inline-start: 8px; }
+            .lightbox-next { inset-inline-end: 8px; }
+            .lightbox-close { top: 8px; inset-inline-start: 8px; }
         }
 
-        .admin-field input,
-        .admin-field select {
-            padding: 0.5rem 0.7rem;
-            border: 2px solid #e0d4f0;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 1rem;
-            color: #2c3e50;
-            background: white;
-            min-width: 120px;
-        }
+        /* ===================== Footer ===================== */
+        footer { background: var(--ink); color: #CFC8E0; padding: 40px 0; }
+        .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+        footer .logo { color: #fff; }
+        footer p { font-size: .93rem; }
 
-        .admin-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            align-items: center;
-            justify-content: center;
+        /* ===================== Responsive ===================== */
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+            .hero-art { height: 360px; max-width: 520px; width: 100%; margin: 0 auto; }
+            .frame-1 { width: 190px; height: 245px; }
+            .frame-2 { width: 175px; height: 225px; top: 90px; }
+            .frame-3 { width: 160px; height: 195px; inset-inline-end: 90px; }
+            .contact-grid { grid-template-columns: 1fr; }
         }
-
-        .admin-exit {
-            color: #667eea;
-            font-weight: bold;
-            text-decoration: underline;
-        }
-
-        @media (max-width: 600px) {
-            .admin-row {
-                gap: 0.7rem;
+        @media (max-width: 768px) {
+            :root { --header-h: 62px; }
+            .section { padding: 64px 0; }
+            .mobile-menu-toggle { display: grid; place-items: center; }
+            .nav-links {
+                position: absolute; top: calc(100% + 1px); inset-inline: 0;
+                flex-direction: column; align-items: stretch; gap: 2px;
+                background: var(--paper); border-bottom: 1px solid var(--line);
+                padding: 10px 16px 16px; box-shadow: var(--shadow);
+                display: none;
             }
-
-            .admin-row-title {
-                flex: 1 1 100%;
-                min-width: 0;
-            }
-
-            .admin-field {
-                flex: 1 1 45%;
-            }
-
-            .admin-field input,
-            .admin-field select {
-                min-width: 0;
-                width: 100%;
-            }
+            .nav-links.active { display: flex; }
+            .nav-links a { display: flex; padding: .8rem 1rem; }
+            .nav-links .nav-cta a { margin: .4rem 0 0; justify-content: center; }
+            #hero { padding: 40px 0 56px; }
+            .hero-stats { gap: 1.5rem; }
+            .about-card { grid-template-columns: 1fr; padding: 32px 24px; gap: 20px; text-align: center; }
+            .about-avatar { margin: 0 auto; width: 120px; height: 120px; font-size: 3rem; }
+            .about-avatar span { width: 90px; height: 90px; }
+            #gallery { border-radius: 28px 28px 0 0; }
+            .gallery-head { align-items: stretch; }
+            .toolbar { width: 100%; }
+            .filter-controls { width: 100%; }
+            .filter-btn { flex: 1; justify-content: center; padding: .55rem .5rem; }
+            .sort-wrap, .sort-select { width: 100%; }
+            .gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 18px; }
+            .contact-side, .contact-form { padding: 32px 22px; }
+        }
+        @media (max-width: 420px) {
+            .gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .artwork { padding: 8px; }
+            .artwork-info { grid-template-columns: 1fr; padding: 10px 2px 2px; }
+            .artwork-title { font-size: 1rem; }
+            .artwork-artist { font-size: .78rem; margin-bottom: 6px; }
+            .artwork-price { font-size: 1.1rem; }
+            .order-btn { justify-content: center; margin-top: 6px; font-size: .85rem; padding: .55rem .6rem; }
+            .sold-out::after { font-size: 1.4rem; top: 18px; inset-inline-end: 14px; }
+            .badge { top: 14px; inset-inline-start: 14px; font-size: .72rem; }
+            .hero-art { height: 300px; }
+            .frame-1 { width: 150px; height: 195px; inset-inline-end: 10px; }
+            .frame-2 { width: 140px; height: 180px; top: 80px; }
+            .frame-3 { width: 130px; height: 160px; inset-inline-end: 70px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
         }
     </style>
 </head>
 <body>
     <header>
         <nav class="container">
-            <div class="logo">
-                <i class="fas fa-palette"></i>
+            <a href="#hero" class="logo">
+                <span class="logo-mark"><i class="fas fa-palette"></i></span>
                 <span>הגלריה של דפנה</span>
-            </div>
-            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="פתח תפריט ניווט">
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="פתח תפריט ניווט" aria-controls="navLinks">
                 <i class="fas fa-bars"></i>
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#gallery" onclick="closeMobileMenu()"><i class="fas fa-images"></i> גלריה</a></li>
                 <li><a href="#about" onclick="closeMobileMenu()"><i class="fas fa-user"></i> אודות</a></li>
                 <li><a href="#testimonials" onclick="closeMobileMenu()"><i class="fas fa-star"></i> המלצות</a></li>
-                <li><a href="#contact" onclick="closeMobileMenu()"><i class="fas fa-envelope"></i> צור קשר</a></li>
+                <li class="nav-cta"><a href="#contact" onclick="closeMobileMenu()"><i class="fas fa-envelope"></i> צור קשר</a></li>
             </ul>
         </nav>
     </header>
 
     <!-- ===================== Admin Panel (?admin) ===================== -->
-    <section id="adminPanel" class="admin-panel" hidden="">
+    <section id="adminPanel" class="admin-panel" hidden>
         <div class="admin-panel-inner">
             <div id="adminLock" class="admin-lock">
                 <p><i class="fas fa-lock"></i> מצב ניהול - הזינו קוד גישה</p>
                 <input type="password" id="adminPasscodeInput" placeholder="קוד גישה" autocomplete="off">
                 <div><button type="button" class="admin-btn" onclick="tryUnlockAdmin()">כניסה</button></div>
-                <p id="adminLockError" class="admin-error" hidden="">קוד שגוי, נסו שוב.</p>
+                <p id="adminLockError" class="admin-error" hidden>קוד שגוי, נסו שוב.</p>
             </div>
-            <div id="adminContent" hidden="">
+            <div id="adminContent" hidden>
                 <div class="admin-header">
                     <h2><i class="fas fa-sliders-h"></i> ניהול הגלריה</h2>
                     <p class="admin-note">
@@ -955,605 +631,732 @@
         </div>
     </section>
 
-    <main class="container">
+    <main>
         <section id="hero">
-            <h1><i class="fas fa-sparkles" style="color: #f093fb; font-size: 2.5rem;"></i> ברוכים הבאים לגלריית האומנות של דפנה <i class="fas fa-sparkles" style="color: #f093fb; font-size: 2.5rem;"></i></h1>
-            <p style="text-align: center; font-size: 1.3rem; color: #555; margin-top: 1rem;">
-                <i class="fas fa-paint-brush" style="color: #667eea;"></i> גלו יצירות אמנות יפהפיות שנוצרו על ידי אמנית צעירה ומוכשרת <i class="fas fa-heart" style="color: #ff69b4;"></i>
-            </p>
-        </section>
-
-        <section id="about">
-            <h2>אודות האומנית הצעירה שלנו</h2>
-            <div class="about-content">
-                <p>שלום, נעים לי מאוד, שמי דפנה (ואני בת 8), ואני אוהבת לצייר וליצור הרבה דברים כיפיים.🤩</p>
-                
-                <p>פתחתי את האתר כדי שאוכל לשתף ולמכור ציורים שלי שציירתי.🖌️🎨🖼️</p>
-                
-                <p>ואני שמחה מאוד שאתם קונים ממני את הציורים שלי!🥇</p>
-                
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="kicker">גלריה של אמנית צעירה</span>
+                    <h1>הציורים של <span class="scribble">דפנה</span></h1>
+                    <p>גלו יצירות אמנות יפהפיות שנוצרו על ידי אמנית צעירה ומוכשרת. כל ציור מקורי, בעבודת יד, ומחכה לקיר חדש.</p>
+                    <div class="hero-actions">
+                        <a href="#gallery" class="btn btn-primary"><i class="fas fa-images"></i> לגלריה</a>
+                        <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> הזמנת ציור</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><strong id="statAvailable">–</strong><span>ציורים זמינים</span></div>
+                        <div class="hero-stat"><strong id="statMinPrice">–</strong><span>מחיר התחלתי</span></div>
+                        <div class="hero-stat"><strong id="statSold">–</strong><span>ציורים כבר נמכרו</span></div>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <span class="blob blob-1"></span>
+                    <span class="blob blob-2"></span>
+                    <span class="blob blob-3"></span>
+                    <a href="#gallery" class="frame frame-1" tabindex="-1"><img src="paints/colorful_dog.jpeg" alt=""><figcaption>הכלב הצבעוני</figcaption></a>
+                    <a href="#gallery" class="frame frame-2" tabindex="-1"><img src="paints/sparkling_watermelon.jpeg" alt=""><figcaption>האבטיח המנצנץ</figcaption></a>
+                    <a href="#gallery" class="frame frame-3" tabindex="-1"><img src="paints/winter_is_coming.jpeg" alt=""><figcaption>החורף בא</figcaption></a>
+                </div>
             </div>
         </section>
 
-        <section id="gallery">
-            <h2>גלריה</h2>
-            
-            <!-- Filter Controls -->
-            <div class="filter-controls">
-                <button class="filter-btn" onclick="filterArtworks('all')"><i class="fas fa-th"></i> הכל</button>
-                <button class="filter-btn active" onclick="filterArtworks('available')"><i class="fas fa-check-circle"></i> זמין</button>
-                <button class="filter-btn" onclick="filterArtworks('sold')"><i class="fas fa-tag"></i> נמכר</button>
-                <button class="filter-btn" onclick="sortArtworks('price-low')"><i class="fas fa-sort-amount-down"></i> מחיר: נמוך לגבוה</button>
-                <button class="filter-btn" onclick="sortArtworks('price-high')"><i class="fas fa-sort-amount-up"></i> מחיר: גבוה לנמוך</button>
-            </div>
-            
-            <div class="gallery" id="galleryContainer">
-                <!-- Artwork 1 -->
-                <div class="artwork sold-out" data-price="25" data-status="sold">
-                    <img src="paints/bat_yam.jpeg" alt="בת הים היפה" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">בת הים היפה</div>
-                        <div class="artwork-artist">מאת דפנה, בת 7</div>
-                        <div class="artwork-price">₪25<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
+        <section id="about" class="section" style="padding-top: 24px;">
+            <div class="container">
+                <div class="about-card">
+                    <div class="about-avatar" aria-hidden="true"><span>👩‍🎨</span></div>
+                    <div class="about-content">
+                        <span class="kicker">נעים להכיר</span>
+                        <h2 class="section-title">אודות האומנית הצעירה שלנו</h2>
+                        <p>שלום, נעים לי מאוד, שמי דפנה (ואני בת 9 כמעט), ואני אוהבת לצייר וליצור הרבה דברים כיפיים.🤩</p>
+                        <p>פתחתי את האתר כדי שאוכל לשתף ולמכור ציורים שלי שציירתי.🖌️🎨🖼️</p>
+                        <p>ואני שמחה מאוד שאתם קונים ממני את הציורים שלי!🥇</p>
                     </div>
-                </div>
-
-                <!-- Artwork 2 -->
-                <div class="artwork sold-out" data-price="25" data-status="sold">
-				<img src="paints/shvil.jpeg" alt="לטיול יצאנו" loading="lazy" decoding="async" onclick="openLightbox(this)">
-				<div class="artwork-info">
-						<div class="artwork-title">לטיול יצאנו</div>
-						<div class="artwork-artist">מאת דפנה, בת 7</div>
-						<div class="artwork-price">₪25<span class="price-symbol"></span></div>
-						<button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-					</div>
-				</div>
-
-                <!-- Artwork 3 -->
-                <div class="artwork sold-out" data-price="75" data-status="sold">
-                    <img src="paints/kelev.jpeg" alt="הכלב החמוד שלנו" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">הכלב החמוד שלנו</div>
-                        <div class="artwork-artist">מאת דפנה, בת 7</div>
-                        <div class="artwork-price">₪75<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-
-                <!-- Artwork 4 -->
-                <div class="artwork sold-out" data-price="30" data-status="sold">
-                    <img src="paints/pilim.jpeg" alt="פילים בסוואנה" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">פילים בסוואנה</div>
-                        <div class="artwork-artist">מאת דפנה, בת 7</div>
-                        <div class="artwork-price">₪30<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-
-                <!-- Artwork 5 -->
-                <div class="artwork" data-price="20" data-status="available"><span class="badge badge-popular">פופולרי!</span>
-                    
-                    <img src="paints/moana.jpeg" alt="הלב של טה-פיטי" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">הלב של טה-פיטי</div>
-                        <div class="artwork-artist">מאת דפנה, בת 7</div>
-                        <div class="artwork-price">₪20<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;הלב של טה-פיטי&quot;, &quot;₪20&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 6 -->
-                <div class="artwork" data-price="150" data-status="available"><span class="badge badge-popular">פופולרי!</span>
-                    
-                    <img src="paints/icecream.jpeg" alt="גלידה שפריץ" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">גלידה שפריץ</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪150<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;גלידה שפריץ&quot;, &quot;₪150&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 7 -->
-                <div class="artwork sold-out" data-price="30" data-status="sold">
-                    <img src="paints/fox.jpeg" alt="השועל שהלך לאיבוד" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">השועל שהלך לאיבוד</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪30<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 8 -->
-                <div class="artwork" data-price="20" data-status="available"><span class="badge badge-popular">פופולרי!</span>
-                    
-                    <img src="paints/ahava_isr.jpeg" alt="אהבה ישראלית" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">אהבה ישראלית</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪20<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;אהבה ישראלית&quot;, &quot;₪20&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 9 -->
-                <div class="artwork" data-price="20" data-status="available">
-                    <img src="paints/big_forest.jpeg" alt="היער הגדול" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">היער הגדול</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪20<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;היער הגדול&quot;, &quot;₪20&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 10 -->
-                <div class="artwork sold-out" data-price="20" data-status="sold">
-                    <img src="paints/girl_and_dog.jpeg" alt="הילדה והכלב" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">הילדה והכלב</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪20<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-								
-				<!-- Artwork 11 -->
-                <div class="artwork sold-out" data-price="20" data-status="sold"><span class="badge badge-sale">מבצע!</span>
-                    
-                    <img src="paints/3in1.jpeg" alt="פרחים (3 ציורים במבצע)" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">פרחים (3 ציורים במבצע)</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪20<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 12 -->
-                <div class="artwork sold-out" data-price="60" data-status="sold">
-                    <img src="paints/uni-hourse.jpeg" alt="הסוס המהמם בעולם" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">הסוס המהמם בעולם</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪60<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 13 -->
-                <div class="artwork sold-out" data-price="25" data-status="sold">
-                    <img src="paints/dj_pinguin.jpeg" alt="דיג'יי פינגויין" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">DJ פינגויין</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪25<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 14 -->
-                <div class="artwork sold-out" data-price="40" data-status="sold">
-                    <img src="paints/bambi.jpeg" alt="אימא במבי והילדה" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">אימא במבי והילדה</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪40<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 15 -->
-                <div class="artwork sold-out" data-price="60" data-status="sold">
-					<img src="paints/night_wolf.jpeg" alt="זאב היללות" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">זאב היללות</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪60<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 16 -->
-                <div class="artwork sold-out" data-price="50" data-status="sold">
-                    <img src="paints/north_deer.jpeg" alt="אייל הצפון" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">אייל הצפון</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪50<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-				
-				<!-- Artwork 17 -->
-                <div class="artwork sold-out" data-price="30" data-status="sold">
-                    <img src="paints/cute_animals.jpeg" alt="חיות מתכרבלות" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">חיות מתכרבלות</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪30<span class="price-symbol"></span></div>
-                        <button class="order-btn" disabled="" style="background: #ccc; cursor: not-allowed;">נמכר</button>
-                    </div>
-                </div>
-
-				<!-- Artwork 18 -->
-                <div class="artwork" data-price="35" data-status="available"><span class="badge badge-new">חדש!</span>
-                    <img src="paints/colorful_dog.jpeg" alt="הכלב הצבעוני" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">הכלב הצבעוני</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪35<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;הכלב הצבעוני&quot;, &quot;₪35&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-
-				<!-- Artwork 19 -->
-                <div class="artwork" data-price="35" data-status="available"><span class="badge badge-new">חדש!</span>
-                    <img src="paints/sparkling_watermelon.jpeg" alt="האבטיח המנצנץ" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">האבטיח המנצנץ</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪35<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;האבטיח המנצנץ&quot;, &quot;₪35&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-
-				<!-- Artwork 20 -->
-                <div class="artwork" data-price="30" data-status="available"><span class="badge badge-new">חדש!</span>
-                    <img src="paints/winter_is_coming.jpeg" alt="החורף בא" loading="lazy" decoding="async" onclick="openLightbox(this)">
-                    <div class="artwork-info">
-                        <div class="artwork-title">החורף בא</div>
-                        <div class="artwork-artist">מאת דפנה, בת 8</div>
-                        <div class="artwork-price">₪30<span class="price-symbol"></span></div>
-                        <button class="order-btn" onclick="orderArtwork(&quot;החורף בא&quot;, &quot;₪30&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
-                    </div>
-                </div>
-
-				</div>
-        </section>
-
-        <section id="testimonials">
-            <h2><i class="fas fa-star" style="color: #ffd93d;"></i> מה אומרים הלקוחות שלנו <i class="fas fa-star" style="color: #ffd93d;"></i></h2>
-            <div class="testimonials">
-                <div class="testimonial">
-                    <i class="fas fa-quote-right" style="color: #667eea; font-size: 2rem; margin-bottom: 1rem;"></i>
-                    <div class="testimonial-text">הציור של בת הים היפה תלוי בחדר של הבת שלי והיא מאוד אוהבת אותו! איזו אמנית מוכשרת! 💕</div>
-                    <div class="testimonial-author"><i class="fas fa-user-circle"></i> שרה כהן</div>
-                </div>
-                <div class="testimonial">
-                    <i class="fas fa-quote-right" style="color: #667eea; font-size: 2rem; margin-bottom: 1rem;"></i>
-                    <div class="testimonial-text">קניתי את הציור של הכלב החמוד למשרד שלי. כל מי שנכנס מתפעל! דפנה, את מדהימה! 🎨</div>
-                    <div class="testimonial-author"><i class="fas fa-user-circle"></i> יוסי לוי</div>
-                </div>
-                <div class="testimonial">
-                    <i class="fas fa-quote-right" style="color: #667eea; font-size: 2rem; margin-bottom: 1rem;"></i>
-                    <div class="testimonial-text">הציורים כל כך צבעוניים ומשמחים! קניתי שלושה ציורים ואני מאוד מרוצה. ממליצה בחום! ⭐</div>
-                    <div class="testimonial-author"><i class="fas fa-user-circle"></i> מיכל אברהם</div>
                 </div>
             </div>
         </section>
-		
-		<section id="contact">
-    <h2>צור קשר והזמנות</h2>
-    <div class="contact-form">
-        <form action="https://api.web3forms.com/submit" method="POST" onsubmit="handleWeb3FormSubmit(event)">
-            <!-- Web3Forms access key - replace with your actual key -->
-            <input type="hidden" name="access_key" value="64cdc291-0132-4572-ab5c-52f402488041">
-            
-            <!-- Hidden fields for better email formatting -->
-            <input type="hidden" name="subject" value="הזמנת ציור חדשה מהגלריה">
-            <input type="hidden" name="from_name" value="גלריית דפנה">
-            
-            <div class="form-group">
-                <label for="name">השם שלך:</label>
-                <input type="text" id="name" name="name" required="">
+
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="gallery-head">
+                    <div>
+                        <span class="kicker">היצירות</span>
+                        <h2 class="section-title">גלריה</h2>
+                        <p class="section-lead">לחצו על ציור כדי לראות אותו בגדול.</p>
+                    </div>
+                    <div class="toolbar">
+                        <!-- Filter Controls -->
+                        <div class="filter-controls" role="group" aria-label="סינון ציורים">
+                            <button class="filter-btn" onclick="filterArtworks('all', this)">הכל <span class="filter-count" data-count="all"></span></button>
+                            <button class="filter-btn active" onclick="filterArtworks('available', this)"><i class="fas fa-check-circle"></i> זמין <span class="filter-count" data-count="available"></span></button>
+                            <button class="filter-btn" onclick="filterArtworks('sold', this)"><i class="fas fa-tag"></i> נמכר <span class="filter-count" data-count="sold"></span></button>
+                        </div>
+                        <label class="sort-wrap">
+                            <i class="fas fa-arrow-down-wide-short"></i>
+                            <select class="sort-select" id="sortSelect" onchange="sortArtworks(this.value)" aria-label="מיון ציורים">
+                                <option value="default">סדר רגיל</option>
+                                <option value="price-low">מחיר: נמוך לגבוה</option>
+                                <option value="price-high">מחיר: גבוה לנמוך</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="gallery" id="galleryContainer">
+                    <!-- Artwork 1 -->
+                    <div class="artwork sold-out" data-price="25" data-status="sold">
+                        <img src="paints/bat_yam.jpeg" alt="בת הים היפה" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">בת הים היפה</div>
+                            <div class="artwork-artist">מאת דפנה, בת 7</div>
+                            <div class="artwork-price">₪25<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 2 -->
+                    <div class="artwork sold-out" data-price="25" data-status="sold">
+                    <img src="paints/shvil.jpeg" alt="לטיול יצאנו" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                    <div class="artwork-info">
+                            <div class="artwork-title">לטיול יצאנו</div>
+                            <div class="artwork-artist">מאת דפנה, בת 7</div>
+                            <div class="artwork-price">₪25<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 3 -->
+                    <div class="artwork sold-out" data-price="75" data-status="sold">
+                        <img src="paints/kelev.jpeg" alt="הכלב החמוד שלנו" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">הכלב החמוד שלנו</div>
+                            <div class="artwork-artist">מאת דפנה, בת 7</div>
+                            <div class="artwork-price">₪75<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 4 -->
+                    <div class="artwork sold-out" data-price="30" data-status="sold">
+                        <img src="paints/pilim.jpeg" alt="פילים בסוואנה" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">פילים בסוואנה</div>
+                            <div class="artwork-artist">מאת דפנה, בת 7</div>
+                            <div class="artwork-price">₪30<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 5 -->
+                    <div class="artwork" data-price="20" data-status="available"><span class="badge badge-popular">פופולרי!</span>
+
+                        <img src="paints/moana.jpeg" alt="הלב של טה-פיטי" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">הלב של טה-פיטי</div>
+                            <div class="artwork-artist">מאת דפנה, בת 7</div>
+                            <div class="artwork-price">₪20<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;הלב של טה-פיטי&quot;, &quot;₪20&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 6 -->
+                    <div class="artwork" data-price="150" data-status="available"><span class="badge badge-popular">פופולרי!</span>
+
+                        <img src="paints/icecream.jpeg" alt="גלידה שפריץ" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">גלידה שפריץ</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪150<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;גלידה שפריץ&quot;, &quot;₪150&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 7 -->
+                    <div class="artwork sold-out" data-price="30" data-status="sold">
+                        <img src="paints/fox.jpeg" alt="השועל שהלך לאיבוד" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">השועל שהלך לאיבוד</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪30<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 8 -->
+                    <div class="artwork" data-price="20" data-status="available"><span class="badge badge-popular">פופולרי!</span>
+
+                        <img src="paints/ahava_isr.jpeg" alt="אהבה ישראלית" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">אהבה ישראלית</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪20<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;אהבה ישראלית&quot;, &quot;₪20&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 9 -->
+                    <div class="artwork" data-price="20" data-status="available">
+                        <img src="paints/big_forest.jpeg" alt="היער הגדול" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">היער הגדול</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪20<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;היער הגדול&quot;, &quot;₪20&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 10 -->
+                    <div class="artwork sold-out" data-price="20" data-status="sold">
+                        <img src="paints/girl_and_dog.jpeg" alt="הילדה והכלב" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">הילדה והכלב</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪20<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 11 -->
+                    <div class="artwork sold-out" data-price="20" data-status="sold"><span class="badge badge-sale">מבצע!</span>
+
+                        <img src="paints/3in1.jpeg" alt="פרחים (3 ציורים במבצע)" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">פרחים (3 ציורים במבצע)</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪20<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 12 -->
+                    <div class="artwork sold-out" data-price="60" data-status="sold">
+                        <img src="paints/uni-hourse.jpeg" alt="הסוס המהמם בעולם" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">הסוס המהמם בעולם</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪60<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 13 -->
+                    <div class="artwork sold-out" data-price="25" data-status="sold">
+                        <img src="paints/dj_pinguin.jpeg" alt="דיג'יי פינגויין" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">DJ פינגויין</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪25<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 14 -->
+                    <div class="artwork sold-out" data-price="40" data-status="sold">
+                        <img src="paints/bambi.jpeg" alt="אימא במבי והילדה" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">אימא במבי והילדה</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪40<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 15 -->
+                    <div class="artwork sold-out" data-price="60" data-status="sold">
+                        <img src="paints/night_wolf.jpeg" alt="זאב היללות" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">זאב היללות</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪60<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 16 -->
+                    <div class="artwork sold-out" data-price="50" data-status="sold">
+                        <img src="paints/north_deer.jpeg" alt="אייל הצפון" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">אייל הצפון</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪50<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 17 -->
+                    <div class="artwork sold-out" data-price="30" data-status="sold">
+                        <img src="paints/cute_animals.jpeg" alt="חיות מתכרבלות" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">חיות מתכרבלות</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪30<span class="price-symbol"></span></div>
+                            <button class="order-btn" disabled="">נמכר</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 18 -->
+                    <div class="artwork" data-price="35" data-status="available"><span class="badge badge-new">חדש!</span>
+                        <img src="paints/colorful_dog.jpeg" alt="הכלב הצבעוני" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">הכלב הצבעוני</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪35<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;הכלב הצבעוני&quot;, &quot;₪35&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 19 -->
+                    <div class="artwork" data-price="35" data-status="available"><span class="badge badge-new">חדש!</span>
+                        <img src="paints/sparkling_watermelon.jpeg" alt="האבטיח המנצנץ" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">האבטיח המנצנץ</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪35<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;האבטיח המנצנץ&quot;, &quot;₪35&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+
+                    <!-- Artwork 20 -->
+                    <div class="artwork" data-price="30" data-status="available"><span class="badge badge-new">חדש!</span>
+                        <img src="paints/winter_is_coming.jpeg" alt="החורף בא" loading="lazy" decoding="async" onclick="openLightbox(this)">
+                        <div class="artwork-info">
+                            <div class="artwork-title">החורף בא</div>
+                            <div class="artwork-artist">מאת דפנה, בת 8</div>
+                            <div class="artwork-price">₪30<span class="price-symbol"></span></div>
+                            <button class="order-btn" onclick="orderArtwork(&quot;החורף בא&quot;, &quot;₪30&quot;)"><i class="fas fa-shopping-cart"></i> הזמן ציור זה</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-empty" id="galleryEmpty" hidden>
+                    <i class="fas fa-paint-brush"></i>
+                    אין כרגע ציורים בקטגוריה הזו - דפנה כבר מציירת חדשים!
+                </div>
             </div>
+        </section>
 
-            <!-- <div class="form-group">
-                <label for="email">כתובת דוא"ל:</label>
-                <input type="email" id="email" name="email" required>
-            </div> -->
-
-            <div class="form-group">
-                <label for="requested_paint">באיזה ציור אתה מעוניין?</label>
-                <select id="requested_paint" name="requested_paint" required="">
-                    <option value="">בחר ציור...</option>
-                    <option value="בת הים היפה - ₪25 - נמכר">בת הים היפה - ₪25 - נמכר</option>
-                    <option value="לטיול יצאנו - ₪25 - נמכר">לטיול יצאנו - ₪25 - נמכר</option>
-                    <option value="הכלב החמוד שלנו - ₪75 - נמכר">הכלב החמוד שלנו - ₪75 - נמכר</option>
-                    <option value="פילים בסוואנה - ₪30 - נמכר">פילים בסוואנה - ₪30 - נמכר</option>
-                    <option value="הלב של טה-פיטי - ₪20">הלב של טה-פיטי - ₪20</option>
-                    <option value="גלידה שפריץ - ₪150">גלידה שפריץ - ₪150</option>
-                    <option value="השועל שהלך לאיבוד - ₪30 - נמכר">השועל שהלך לאיבוד - ₪30 - נמכר</option>
-                    <option value="אהבה ישראלית - ₪20">אהבה ישראלית - ₪20</option>
-                    <option value="היער הגדול - ₪20">היער הגדול - ₪20</option>
-                    <option value="הילדה והכלב - ₪20 - נמכר">הילדה והכלב - ₪20 - נמכר</option>
-                    <option value="פרחים (3 ציורים במבצע) - ₪20 - נמכר">פרחים (3 ציורים במבצע) - ₪20 - נמכר</option>
-                    <option value="הסוס המהמם בעולם - ₪60 - נמכר">הסוס המהמם בעולם - ₪60 - נמכר</option>
-                    <option value="DJ פינגויין - ₪25 - נמכר">DJ פינגויין - ₪25 - נמכר</option>
-                    <option value="אימא במבי והילדה - ₪40 - נמכר">אימא במבי והילדה - ₪40 - נמכר</option>
-                    <option value="זאב היללות - ₪60 - נמכר">זאב היללות - ₪60 - נמכר</option>
-                    <option value="אייל הצפון - ₪50 - נמכר">אייל הצפון - ₪50 - נמכר</option>
-                    <option value="חיות מתכרבלות - ₪30 - נמכר">חיות מתכרבלות - ₪30 - נמכר</option>
-                    <option value="הכלב הצבעוני - ₪35">הכלב הצבעוני - ₪35</option>
-                    <option value="האבטיח המנצנץ - ₪35">האבטיח המנצנץ - ₪35</option>
-                    <option value="החורף בא - ₪30">החורף בא - ₪30</option>
-                    <option value="אחר">אחר (אנא פרט בהערות)</option>
-                </select>
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="section-head center">
+                    <span class="kicker">מילים חמות</span>
+                    <h2 class="section-title">מה אומרים הלקוחות שלנו</h2>
+                </div>
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <div class="testimonial-stars" aria-label="5 כוכבים"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="testimonial-text">הציור של בת הים היפה תלוי בחדר של הבת שלי והיא מאוד אוהבת אותו! איזו אמנית מוכשרת! 💕</div>
+                        <div class="testimonial-author"><span class="avatar">ש</span> שרה כהן</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-stars" aria-label="5 כוכבים"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="testimonial-text">קניתי את הציור של הכלב החמוד למשרד שלי. כל מי שנכנס מתפעל! דפנה, את מדהימה! 🎨</div>
+                        <div class="testimonial-author"><span class="avatar">י</span> יוסי לוי</div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-stars" aria-label="5 כוכבים"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <div class="testimonial-text">הציורים כל כך צבעוניים ומשמחים! קניתי שלושה ציורים ואני מאוד מרוצה. ממליצה בחום! ⭐</div>
+                        <div class="testimonial-author"><span class="avatar">מ</span> מיכל אברהם</div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="form-group">
-                <label for="comments">הערות והודעה:</label>
-                <textarea id="comments" name="comments" rows="3" placeholder="ספר לנו אם יש לך שאלות או בקשות מיוחדות..."></textarea>
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-side">
+                        <span class="kicker">רוצים ציור?</span>
+                        <h2>צור קשר והזמנות</h2>
+                        <ol class="steps">
+                            <li><span class="num">1</span><div><strong>בוחרים ציור</strong><span>מהגלריה או מהרשימה בטופס</span></div></li>
+                            <li><span class="num">2</span><div><strong>שולחים הזמנה</strong><span>שם, הציור שבחרתם ובקשות מיוחדות</span></div></li>
+                            <li><span class="num">3</span><div><strong>דפנה חוזרת אליכם</strong><span>ומתאמים איסוף או משלוח</span></div></li>
+                        </ol>
+                    </div>
+                    <div class="contact-form">
+                        <form action="https://api.web3forms.com/submit" method="POST" onsubmit="handleWeb3FormSubmit(event)">
+                            <!-- Web3Forms access key - replace with your actual key -->
+                            <input type="hidden" name="access_key" value="64cdc291-0132-4572-ab5c-52f402488041">
+
+                            <!-- Hidden fields for better email formatting -->
+                            <input type="hidden" name="subject" value="הזמנת ציור חדשה מהגלריה">
+                            <input type="hidden" name="from_name" value="גלריית דפנה">
+
+                            <div class="form-group">
+                                <label for="name">השם שלך:</label>
+                                <input type="text" id="name" name="name" required autocomplete="name">
+                            </div>
+
+                            <!-- <div class="form-group">
+                                <label for="email">כתובת דוא"ל:</label>
+                                <input type="email" id="email" name="email" required>
+                            </div> -->
+
+                            <div class="form-group">
+                                <label for="requested_paint">באיזה ציור אתה מעוניין?</label>
+                                <select id="requested_paint" name="requested_paint" required>
+                                    <option value="">בחר ציור...</option>
+                                    <option value="הלב של טה-פיטי - ₪20">הלב של טה-פיטי - ₪20</option>
+                                    <option value="גלידה שפריץ - ₪150">גלידה שפריץ - ₪150</option>
+                                    <option value="אהבה ישראלית - ₪20">אהבה ישראלית - ₪20</option>
+                                    <option value="היער הגדול - ₪20">היער הגדול - ₪20</option>
+                                    <option value="הכלב הצבעוני - ₪35">הכלב הצבעוני - ₪35</option>
+                                    <option value="האבטיח המנצנץ - ₪35">האבטיח המנצנץ - ₪35</option>
+                                    <option value="החורף בא - ₪30">החורף בא - ₪30</option>
+                                    <option value="אחר">אחר (אנא פרט בהערות)</option>
+                                </select>
+                                <div class="order-preview" id="orderPreview" hidden aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="comments">הערות והודעה:</label>
+                                <textarea id="comments" name="comments" rows="3" placeholder="ספר לנו אם יש לך שאלות או בקשות מיוחדות..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary submit-btn" id="submit-button"><i class="fas fa-paper-plane"></i> שלח הזמנה</button>
+                        </form>
+
+                        <!-- Success/Error messages -->
+                        <div id="form-message" role="status" style="margin-top: 1rem; padding: 1rem; border-radius: 12px; display: none; text-align: center; font-weight: 600;"></div>
+                    </div>
+                </div>
             </div>
-
-            <button type="submit" class="submit-btn" id="submit-button"><i class="fas fa-paper-plane"></i> שלח הזמנה</button>
-        </form>
-        
-        <!-- Success/Error messages -->
-        <div id="form-message" style="margin-top: 1rem; padding: 1rem; border-radius: 10px; display: none; text-align: center; font-weight: bold;"></div>
-    </div>
-    </section>
+        </section>
     </main>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת">
         <div class="lightbox-content" onclick="event.stopPropagation()">
-            <span class="lightbox-close" onclick="closeLightbox()" role="button" aria-label="סגור תצוגה מוגדלת">×</span>
+            <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="סגור תצוגה מוגדלת">&times;</button>
+            <button type="button" class="lightbox-nav lightbox-prev" onclick="stepLightbox(-1)" aria-label="הציור הקודם"><i class="fas fa-chevron-right"></i></button>
+            <button type="button" class="lightbox-nav lightbox-next" onclick="stepLightbox(1)" aria-label="הציור הבא"><i class="fas fa-chevron-left"></i></button>
             <img id="lightbox-img" src="" alt="">
-            </div>
+            <div class="lightbox-caption" id="lightbox-caption"></div>
         </div>
-    
+    </div>
 
     <footer>
-        <div class="container">
-            <p><i class="fas fa-heart" style="color: #ff69b4;"></i> © <span id="footer-year">2026</span> גלריית האומנות של דפנה - נעשה באהבה <i class="fas fa-palette" style="color: #f093fb;"></i></p>
+        <div class="container footer-inner">
+            <a href="#hero" class="logo"><span class="logo-mark"><i class="fas fa-palette"></i></span><span>הגלריה של דפנה</span></a>
+            <p>&copy; <span id="footer-year">2026</span> גלריית האומנות של דפנה - נעשה באהבה <i class="fas fa-heart" style="color: var(--coral);"></i></p>
         </div>
     </footer>
 
     <script>
-        // Smooth scrolling for navigation links
+        // Smooth scrolling for navigation links (the sticky header offset comes from scroll-margin-top)
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
 
-        // Function to handle artwork ordering - now populates Web3Forms
+        // ---------- Gallery helpers ----------
+        function galleryCards() {
+            return Array.from(document.querySelectorAll('#galleryContainer .artwork'));
+        }
+        function findCardByTitle(title) {
+            const clean = String(title).trim();
+            return galleryCards().find(card => {
+                const el = card.querySelector('.artwork-title');
+                return el && el.textContent.trim() === clean;
+            }) || null;
+        }
+
+        // Function to handle artwork ordering - populates the order form
         function orderArtwork(artworkTitle, price) {
-        // Scroll to contact form
-        document.getElementById('contact').scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-        
-        // Pre-populate the dropdown with the selected artwork
-        setTimeout(() => {
             const dropdown = document.getElementById('requested_paint');
-            // Clean the artwork title by trimming spaces
             const cleanTitle = artworkTitle.trim();
-            console.log('Looking for artwork:', cleanTitle); // Debug log
-            
-            // Try to find and select the matching option
-            let found = false;
+
+            // Prefer an exact "<title> - ₪price" match, then fall back to "contains"
+            let index = -1;
             for (let i = 0; i < dropdown.options.length; i++) {
-                if (dropdown.options[i].value.includes(cleanTitle)) {
-                    dropdown.selectedIndex = i;
-                    found = true;
-                    console.log('Found match at index:', i, 'Value:', dropdown.options[i].value); // Debug log
-                    break;
+                if (dropdown.options[i].value.startsWith(cleanTitle + ' - ')) { index = i; break; }
+            }
+            if (index === -1) {
+                for (let i = 0; i < dropdown.options.length; i++) {
+                    if (dropdown.options[i].value.includes(cleanTitle)) { index = i; break; }
                 }
             }
-            
-            // If not found in dropdown, select "אחר" and add to comments
-            if (!found) {
-                console.log('No match found, using אחר option'); // Debug log
-                dropdown.value = "אחר";
-                const commentsField = document.getElementById('comments');
-                commentsField.value = `מעוניין ב: ${cleanTitle} במחיר ${price}\n\n`;
-                commentsField.focus();
-                commentsField.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }, 800);
-    }
 
-    // Web3Forms submission handler
-    async function handleWeb3FormSubmit(event) {
-        event.preventDefault();
-        
-        const submitButton = document.getElementById('submit-button');
-        const messageDiv = document.getElementById('form-message');
-        const form = event.target;
-        
-        // Show loading state
-        submitButton.textContent = 'שולח...';
-        submitButton.disabled = true;
-        messageDiv.style.display = 'none';
-        
-        try {
-            const formData = new FormData(form);
-            
-            const response = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            });
-            
-            const result = await response.json();
-            
-            if (result.success) {
-                // Success
-                messageDiv.innerHTML = '✅ ההזמנה נשלחה בהצלחה! נחזור אליך בקרוב.';
-                messageDiv.style.background = 'linear-gradient(135deg, #d4edda, #c3e6cb)';
-                messageDiv.style.color = '#155724';
-                messageDiv.style.border = '1px solid #c3e6cb';
-                messageDiv.style.display = 'block';
-                
-                // Reset form
-                form.reset();
-                
-                // Scroll to message
-                messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (index !== -1) {
+                dropdown.selectedIndex = index;
             } else {
-                throw new Error(result.message || 'שגיאה לא ידועה');
+                // If not found in dropdown, select "אחר" and add to comments
+                dropdown.value = "אחר";
+                document.getElementById('comments').value = `מעוניין ב: ${cleanTitle} במחיר ${price}\n\n`;
             }
-        } catch (error) {
-            // Error
-            messageDiv.innerHTML = '❌ אירעה שגיאה בשליחת ההזמנה. אנא נסה שוב או צור קשר ישירות.';
-            messageDiv.style.background = 'linear-gradient(135deg, #f8d7da, #f1b0b7)';
-            messageDiv.style.color = '#721c24';
-            messageDiv.style.border = '1px solid #f1b0b7';
-            messageDiv.style.display = 'block';
-            
-            console.error('Form submission error:', error);
-        } finally {
-            // Reset button
-            submitButton.textContent = 'שלח הזמנה';
-            submitButton.disabled = false;
-        }
-    }
+            updateOrderPreview();
 
-        // Function to handle image loading errors
-        function handleImageError(img, fallbackText) {
-            img.style.display = 'flex';
-            img.style.alignItems = 'center';
-            img.style.justifyContent = 'center';
-            img.style.background = 'linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #a8edea)';
-            img.style.color = '#666';
-            img.style.fontSize = '1.2rem';
-            img.style.fontWeight = 'bold';
-            img.innerHTML = fallbackText;
+            // Scroll to the form itself (on phones the "how it works" panel sits above it)
+            (document.querySelector('#contact .contact-form') || document.getElementById('contact'))
+                .scrollIntoView({ behavior: 'smooth', block: 'start' });
+            dropdown.classList.remove('flash');
+            void dropdown.offsetWidth; // restart the animation
+            dropdown.classList.add('flash');
+            setTimeout(() => {
+                const nameField = document.getElementById('name');
+                if (nameField && !nameField.value) { nameField.focus({ preventScroll: true }); }
+            }, 700);
         }
 
-        // Initialize gallery defaults and image error handling
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set default filter to "available"
-            const artworks = document.querySelectorAll('.artwork');
-            artworks.forEach(artwork => {
-                const status = artwork.getAttribute('data-status');
-                if (status !== 'available') {
-                    artwork.style.display = 'none';
-                }
-            });
+        // Small thumbnail under the dropdown showing the chosen painting
+        function updateOrderPreview() {
+            const dropdown = document.getElementById('requested_paint');
+            const preview = document.getElementById('orderPreview');
+            if (!dropdown || !preview) { return; }
+            const value = dropdown.value || '';
+            const title = value.split(' - ')[0];
+            const card = title ? findCardByTitle(title) : null;
+            if (!card) {
+                preview.hidden = true;
+                preview.innerHTML = '';
+                return;
+            }
+            const img = card.querySelector('img');
+            const priceEl = card.querySelector('.artwork-price');
+            preview.innerHTML = '';
+            const thumb = document.createElement('img');
+            thumb.src = img ? img.getAttribute('src') : '';
+            thumb.alt = '';
+            const text = document.createElement('div');
+            const strong = document.createElement('strong');
+            strong.textContent = title;
+            const span = document.createElement('span');
+            span.textContent = (priceEl ? priceEl.textContent.trim() : '') +
+                (card.getAttribute('data-status') === 'sold' ? ' · נמכר' : ' · זמין');
+            text.appendChild(strong);
+            text.appendChild(span);
+            preview.appendChild(thumb);
+            preview.appendChild(text);
+            preview.hidden = false;
+        }
+        document.getElementById('requested_paint').addEventListener('change', updateOrderPreview);
 
-            // Update active button
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            buttons[1].classList.add('active'); // Second button is "זמין"
+        // Web3Forms submission handler
+        async function handleWeb3FormSubmit(event) {
+            event.preventDefault();
 
-            const images = document.querySelectorAll('.artwork img');
-            images.forEach(img => {
-                const fallbackText = img.getAttribute('alt');
+            const submitButton = document.getElementById('submit-button');
+            const messageDiv = document.getElementById('form-message');
+            const form = event.target;
+            const buttonHtml = '<i class="fas fa-paper-plane"></i> שלח הזמנה';
 
-                // Check if image failed to load
-                img.addEventListener('error', function() {
-                    handleImageError(this, `🎨 ${fallbackText}`);
+            // Show loading state
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> שולח...';
+            submitButton.disabled = true;
+            messageDiv.style.display = 'none';
+
+            try {
+                const formData = new FormData(form);
+
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
                 });
 
-                // Also check if image is still loading after 3 seconds (mobile issue)
-                setTimeout(() => {
-                    if (!img.complete || img.naturalHeight === 0) {
-                        handleImageError(img, `🎨 ${fallbackText}`);
-                    }
-                }, 3000);
-            });
+                const result = await response.json();
 
-            const footerYear = document.getElementById('footer-year');
-            if (footerYear) {
-                footerYear.textContent = new Date().getFullYear();
+                if (result.success) {
+                    messageDiv.innerHTML = '✅ ההזמנה נשלחה בהצלחה! נחזור אליך בקרוב.';
+                    messageDiv.style.background = '#E3F6EE';
+                    messageDiv.style.color = '#155C43';
+                    messageDiv.style.border = '1px solid #B8E6D3';
+                    messageDiv.style.display = 'block';
+
+                    form.reset();
+                    updateOrderPreview();
+                    messageDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    throw new Error(result.message || 'שגיאה לא ידועה');
+                }
+            } catch (error) {
+                messageDiv.innerHTML = '❌ אירעה שגיאה בשליחת ההזמנה. אנא נסה שוב או צור קשר ישירות.';
+                messageDiv.style.background = '#FDECEA';
+                messageDiv.style.color = '#8A1F11';
+                messageDiv.style.border = '1px solid #F5C2BA';
+                messageDiv.style.display = 'block';
+
+                console.error('Form submission error:', error);
+            } finally {
+                submitButton.innerHTML = buttonHtml;
+                submitButton.disabled = false;
             }
-        });
+        }
+
+        // Image loading errors: show a soft placeholder with the painting name (alt text)
+        function handleImageError(img) {
+            img.classList.add('img-missing');
+        }
 
         // Mobile Menu Toggle
         function toggleMobileMenu() {
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('active');
         }
-
         function closeMobileMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.remove('active');
+            document.getElementById('navLinks').classList.remove('active');
+        }
+        document.addEventListener('click', function (e) {
+            const nav = document.querySelector('header nav');
+            if (nav && !nav.contains(e.target)) { closeMobileMenu(); }
+        });
+
+        // ---------- Lightbox ----------
+        let lightboxCard = null;
+
+        function visibleCards() {
+            return galleryCards().filter(card => card.style.display !== 'none');
         }
 
-        // Lightbox Functions
-        function openLightbox(imgElement) {
-            const lightbox = document.getElementById('lightbox');
+        function showInLightbox(card) {
+            if (!card) { return; }
+            const img = card.querySelector('img');
             const lightboxImg = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+            const title = (card.querySelector('.artwork-title') || {}).textContent || '';
+            const price = (card.querySelector('.artwork-price') || {}).textContent || '';
+            const sold = card.getAttribute('data-status') === 'sold';
 
-            lightboxImg.src = imgElement.src;
-            lightboxImg.alt = imgElement.alt;
+            lightboxCard = card;
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
 
-            lightbox.classList.add('active');
+            caption.innerHTML = '';
+            const text = document.createElement('div');
+            const strong = document.createElement('strong');
+            strong.textContent = title.trim();
+            const priceSpan = document.createElement('span');
+            priceSpan.className = 'lb-price';
+            priceSpan.textContent = sold ? 'נמכר' : price.trim();
+            text.appendChild(strong);
+            text.appendChild(priceSpan);
+            caption.appendChild(text);
+            if (!sold) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'order-btn';
+                btn.innerHTML = '<i class="fas fa-shopping-cart"></i> הזמן ציור זה';
+                btn.addEventListener('click', function () {
+                    closeLightbox();
+                    orderArtwork(title.trim(), price.trim());
+                });
+                caption.appendChild(btn);
+            }
+        }
+
+        function openLightbox(imgElement) {
+            const card = imgElement.closest('.artwork');
+            if (card) {
+                showInLightbox(card);
+            } else {
+                const lightboxImg = document.getElementById('lightbox-img');
+                lightboxImg.src = imgElement.src;
+                lightboxImg.alt = imgElement.alt;
+                document.getElementById('lightbox-caption').innerHTML = '';
+            }
+            document.getElementById('lightbox').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = 'auto';
+        function stepLightbox(direction) {
+            const list = visibleCards();
+            if (!list.length) { return; }
+            let i = list.indexOf(lightboxCard);
+            i = (i + direction + list.length) % list.length;
+            showInLightbox(list[i]);
         }
 
-        // Close lightbox with Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeLightbox();
-            }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function (e) {
+            const open = document.getElementById('lightbox').classList.contains('active');
+            if (e.key === 'Escape') { closeLightbox(); closeMobileMenu(); }
+            if (!open) { return; }
+            // RTL: left arrow moves forward
+            if (e.key === 'ArrowLeft') { stepLightbox(1); }
+            if (e.key === 'ArrowRight') { stepLightbox(-1); }
         });
 
-        // Filter and Sort Functions
-        function filterArtworks(filter) {
-            const artworks = document.querySelectorAll('.artwork');
-            const buttons = document.querySelectorAll('.filter-btn');
-            
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            artworks.forEach(artwork => {
-                const status = artwork.getAttribute('data-status');
-                
-                if (filter === 'all') {
-                    artwork.style.display = 'block';
-                } else if (filter === 'available' && status === 'available') {
-                    artwork.style.display = 'block';
-                } else if (filter === 'sold' && status === 'sold') {
-                    artwork.style.display = 'block';
-                } else if (filter !== 'all') {
-                    artwork.style.display = 'none';
-                }
+        // ---------- Filter, sort, counts ----------
+        let currentFilter = 'available';
+        const loadOrder = galleryCards();
+
+        function refreshGalleryUi() {
+            const all = galleryCards();
+            const available = all.filter(c => c.getAttribute('data-status') === 'available');
+            const sold = all.length - available.length;
+
+            const counts = { all: all.length, available: available.length, sold: sold };
+            document.querySelectorAll('.filter-count').forEach(el => {
+                el.textContent = counts[el.getAttribute('data-count')];
             });
+
+            const prices = available.map(c => parseInt(c.getAttribute('data-price'), 10)).filter(p => !isNaN(p));
+            const set = (id, text) => { const el = document.getElementById(id); if (el) { el.textContent = text; } };
+            set('statAvailable', available.length);
+            set('statSold', sold);
+            set('statMinPrice', prices.length ? '₪' + Math.min.apply(null, prices) : '–');
+
+            const empty = document.getElementById('galleryEmpty');
+            if (empty) { empty.hidden = all.some(c => c.style.display !== 'none'); }
+        }
+
+        function filterArtworks(filter, button) {
+            const btn = button || (window.event && window.event.target && window.event.target.closest('.filter-btn'));
+            currentFilter = filter;
+            document.querySelectorAll('.filter-controls .filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) { btn.classList.add('active'); }
+
+            galleryCards().forEach(artwork => {
+                const status = artwork.getAttribute('data-status');
+                const show = filter === 'all' || status === filter;
+                artwork.style.display = show ? 'block' : 'none';
+            });
+            refreshGalleryUi();
         }
 
         function sortArtworks(sortType) {
             const gallery = document.getElementById('galleryContainer');
-            const artworks = Array.from(document.querySelectorAll('.artwork'));
-            
-            const buttons = document.querySelectorAll('.filter-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
-            artworks.sort((a, b) => {
-                const priceA = parseInt(a.getAttribute('data-price'));
-                const priceB = parseInt(b.getAttribute('data-price'));
-                
-                if (sortType === 'price-low') {
-                    return priceA - priceB;
-                } else if (sortType === 'price-high') {
-                    return priceB - priceA;
-                }
-                return 0;
-            });
-            
+            let artworks = galleryCards();
+
+            if (sortType === 'default') {
+                artworks = loadOrder.filter(card => artworks.includes(card));
+            } else {
+                artworks.sort((a, b) => {
+                    const priceA = parseInt(a.getAttribute('data-price'), 10);
+                    const priceB = parseInt(b.getAttribute('data-price'), 10);
+                    return sortType === 'price-low' ? priceA - priceB : priceB - priceA;
+                });
+            }
             artworks.forEach(artwork => gallery.appendChild(artwork));
         }
+
+        // Initialize gallery defaults and image error handling
+        (function initGallery() {
+            galleryCards().forEach(artwork => {
+                if (artwork.getAttribute('data-status') !== 'available') {
+                    artwork.style.display = 'none';
+                }
+            });
+
+            const buttons = document.querySelectorAll('.filter-controls .filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (buttons[1]) { buttons[1].classList.add('active'); } // Second button is "זמין"
+
+            document.querySelectorAll('.artwork img, .frame img').forEach(img => {
+                img.addEventListener('error', function () { handleImageError(this); });
+                if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) { handleImageError(img); }
+            });
+
+            const footerYear = document.getElementById('footer-year');
+            if (footerYear) { footerYear.textContent = new Date().getFullYear(); }
+
+            refreshGalleryUi();
+        })();
 
         /* ===================== Admin Panel =====================
            פתיחת מצב ניהול: הוסיפו ?admin לכתובת הדף.
@@ -1639,18 +1442,21 @@
             })();
 
             // ---------- כתיבת נתונים לכרטיסי הגלריה ----------
+            /* העיצוב של כפתור "נמכר" מגיע מה-CSS (.sold-out .order-btn),
+               ולכן לא כותבים כאן style על הכפתור. */
             function syncOrderButton(card) {
                 var btn = card.querySelector('.order-btn');
                 if (!btn) { return; }
+                btn.removeAttribute('style');
                 if (statusOf(card) === 'sold') {
                     btn.removeAttribute('onclick');
                     btn.onclick = null;
                     btn.disabled = true;
-                    btn.setAttribute('style', 'background: #ccc; cursor: not-allowed;');
+                    btn.setAttribute('disabled', '');
                     btn.textContent = 'נמכר';
                 } else {
                     btn.disabled = false;
-                    btn.removeAttribute('style');
+                    btn.removeAttribute('disabled');
                     btn.setAttribute('onclick', 'orderArtwork(' +
                         JSON.stringify(titleOf(card)) + ', ' +
                         JSON.stringify('₪' + priceOf(card)) + ')');
@@ -1685,20 +1491,25 @@
                 card.insertBefore(span, card.firstChild);
             }
 
-            /* בניית רשימת הציורים בטופס ההזמנה מתוך הגלריה,
-               כדי שהמחירים בטופס תמיד יתאימו למחירים המוצגים. */
+            /* בניית רשימת הציורים בטופס ההזמנה מתוך הגלריה, כדי שהמחירים
+               בטופס תמיד יתאימו למחירים המוצגים. רק ציורים זמינים מופיעים ברשימה. */
             function syncOrderForm() {
                 var select = document.getElementById('requested_paint');
                 if (!select) { return; }
-                var indent = '\n                    ';
+                var previous = select.value;
+                var indent = '\n                                    ';
                 var options = ['<option value="">בחר ציור...</option>'];
                 cards().forEach(function (card) {
-                    var label = titleOf(card) + ' - ₪' + priceOf(card) +
-                        (statusOf(card) === 'sold' ? ' - נמכר' : '');
+                    if (statusOf(card) === 'sold') { return; }
+                    var label = titleOf(card) + ' - ₪' + priceOf(card);
                     options.push('<option value="' + escapeHtml(label) + '">' + escapeHtml(label) + '</option>');
                 });
                 options.push('<option value="אחר">אחר (אנא פרט בהערות)</option>');
-                select.innerHTML = indent + options.join(indent) + '\n                ';
+                select.innerHTML = indent + options.join(indent) + '\n                                ';
+                if (previous) {
+                    select.value = previous;
+                    if (select.value !== previous) { select.value = ''; } // הציור שנבחר סומן כנמכר
+                }
             }
 
             // ---------- טיוטה זמנית (נשמרת לכרטיסייה הנוכחית בלבד) ----------
@@ -1800,6 +1611,8 @@
                 cards().forEach(function (c) { c.style.display = 'block'; });
                 var filterButtons = document.querySelectorAll('.filter-controls .filter-btn');
                 filterButtons.forEach(function (b, i) { b.classList.toggle('active', i === 0); });
+                if (typeof refreshGalleryUi === 'function') { refreshGalleryUi(); }
+                if (typeof updateOrderPreview === 'function') { updateOrderPreview(); }
             };
 
             window.discardAdminChanges = function () {
@@ -1826,14 +1639,14 @@
 
                 clonedGallery.innerHTML = '';
                 entries.forEach(function (entry) {
-                    clonedGallery.appendChild(document.createTextNode('\n                '));
+                    clonedGallery.appendChild(document.createTextNode('\n                    '));
                     if (entry.comment) {
                         clonedGallery.appendChild(document.createComment(entry.comment));
-                        clonedGallery.appendChild(document.createTextNode('\n                '));
+                        clonedGallery.appendChild(document.createTextNode('\n                    '));
                     }
                     clonedGallery.appendChild(entry.card);
                 });
-                clonedGallery.appendChild(document.createTextNode('\n            '));
+                clonedGallery.appendChild(document.createTextNode('\n                '));
             }
 
             function buildExportHtml() {
@@ -1860,11 +1673,19 @@
                     card.style.removeProperty('display');
                     if (!card.getAttribute('style')) { card.removeAttribute('style'); }
                     var img = card.querySelector('img');
-                    if (img) { img.removeAttribute('style'); }
+                    if (img) {
+                        img.removeAttribute('style');
+                        img.classList.remove('img-missing');
+                        if (!img.getAttribute('class')) { img.removeAttribute('class'); }
+                    }
                 });
                 restoreOriginalOrder(cGallery, cCards);
+                clone.querySelectorAll('.frame img').forEach(function (img) {
+                    img.classList.remove('img-missing');
+                    if (!img.getAttribute('class')) { img.removeAttribute('class'); }
+                });
 
-                // ניקוי מצב זמני של תפריט, לייטבוקס וטופס
+                // ניקוי מצב זמני של תפריט, לייטבוקס, טופס ומונים
                 var cBody = clone.querySelector('body');
                 if (cBody) { cBody.removeAttribute('style'); }
                 var cNav = clone.querySelector('#navLinks');
@@ -1876,11 +1697,25 @@
                     cLightboxImg.setAttribute('src', '');
                     cLightboxImg.setAttribute('alt', '');
                 }
+                var cCaption = clone.querySelector('#lightbox-caption');
+                if (cCaption) { cCaption.innerHTML = ''; }
                 var cFilters = clone.querySelectorAll('.filter-controls .filter-btn');
                 cFilters.forEach(function (btn, i) { btn.classList.toggle('active', i === 1); });
+                clone.querySelectorAll('.filter-count').forEach(function (el) { el.textContent = ''; });
+                ['statAvailable', 'statMinPrice', 'statSold'].forEach(function (id) {
+                    var el = clone.querySelector('#' + id);
+                    if (el) { el.textContent = '–'; }
+                });
+                var cEmpty = clone.querySelector('#galleryEmpty');
+                if (cEmpty) { cEmpty.setAttribute('hidden', ''); }
+                var cPreview = clone.querySelector('#orderPreview');
+                if (cPreview) { cPreview.setAttribute('hidden', ''); cPreview.innerHTML = ''; }
+                var cSelect = clone.querySelector('#requested_paint');
+                if (cSelect) { cSelect.classList.remove('flash'); if (!cSelect.getAttribute('class')) { cSelect.removeAttribute('class'); } }
                 var cFormMessage = clone.querySelector('#form-message');
                 if (cFormMessage && formMessageStyle !== null) {
                     cFormMessage.setAttribute('style', formMessageStyle);
+                    cFormMessage.innerHTML = '';
                 }
 
                 return '<!DOCTYPE html>\n' + clone.outerHTML + '\n';
@@ -1910,11 +1745,11 @@
                 var unlocked = false;
                 try { unlocked = sessionStorage.getItem(UNLOCK_KEY) === 'true'; } catch (e) { /* ignore */ }
                 if (unlocked) { showAdminContent(); }
+                refreshGalleryUi();
             }
 
             syncOrderForm();
         })();
     </script>
-
-
-</body></html>
+</body>
+</html>
