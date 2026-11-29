@@ -692,7 +692,7 @@
                         <label class="sort-wrap">
                             <i class="fas fa-arrow-down-wide-short"></i>
                             <select class="sort-select" id="sortSelect" onchange="sortArtworks(this.value)" aria-label="מיון ציורים">
-                                <option value="default">סדר רגיל</option>
+                                <option value="default">חדשים ופופולריים קודם</option>
                                 <option value="price-low">מחיר: נמוך לגבוה</option>
                                 <option value="price-high">מחיר: גבוה לנמוך</option>
                             </select>
@@ -1324,7 +1324,19 @@
             let artworks = galleryCards();
 
             if (sortType === 'default') {
-                artworks = loadOrder.filter(card => artworks.includes(card));
+                // "חדש!" first, then "פופולרי!", then the rest; ties keep the file order
+                const rank = card => {
+                    const badge = card.querySelector('.badge');
+                    if (badge && badge.classList.contains('badge-new')) { return 0; }
+                    if (badge && badge.classList.contains('badge-popular')) { return 1; }
+                    return 2;
+                };
+                artworks = loadOrder.filter(card => artworks.includes(card))
+                    .concat(artworks.filter(card => !loadOrder.includes(card)));
+                artworks = artworks
+                    .map((card, i) => ({ card, i }))
+                    .sort((a, b) => rank(a.card) - rank(b.card) || a.i - b.i)
+                    .map(entry => entry.card);
             } else {
                 artworks.sort((a, b) => {
                     const priceA = parseInt(a.getAttribute('data-price'), 10);
@@ -1333,6 +1345,12 @@
                 });
             }
             artworks.forEach(artwork => gallery.appendChild(artwork));
+        }
+
+        // Re-apply whatever sort is chosen in the dropdown (default: new, popular, rest)
+        function applyCurrentSort() {
+            const select = document.getElementById('sortSelect');
+            sortArtworks((select && select.value) || 'default');
         }
 
         // Initialize gallery defaults and image error handling
@@ -1603,6 +1621,7 @@
                 if (field === 'status') { setStatus(card, value); }
                 if (field === 'badge') { setBadge(card, value); }
                 saveDraft();
+                applyCurrentSort(); // לפני בניית הרשימה, כדי שהמספור יתאים לסדר בגלריה
                 syncOrderForm();
                 renderAdminList();
 
@@ -1737,6 +1756,13 @@
             if (isAdminUrl()) {
                 panel.hidden = false;
                 applyDraft();
+            }
+
+            /* מיון התצוגה: "חדש!" ראשונים, אחריהם "פופולרי!" ואז כל השאר.
+               נעשה רק אחרי ששמרנו את הסדר המקורי בקובץ (בשביל הייצוא). */
+            applyCurrentSort();
+
+            if (isAdminUrl()) {
                 if (passInput) {
                     passInput.addEventListener('keydown', function (e) {
                         if (e.key === 'Enter') { window.tryUnlockAdmin(); }
